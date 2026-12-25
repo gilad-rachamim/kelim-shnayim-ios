@@ -45,7 +45,7 @@ enum Reminder {
             comps.hour = eve && hour >= 12 ? 11 : hour
             comps.minute = minute
             guard let fire = cal.date(from: comps), fire > now else { continue }
-            let names = aliyot(weekday: weekday).map { Library.ordinals[$0] }.joined(separator: " ו")
+            let names = aliyot(weekday: weekday).map { Library.ordinalsOfAliyah[$0] }.joined(separator: " ו")
             out.append(Item(date: comps, title: "פרשת \(reading.name)",
                             body: "היום: עלייה \(names). שניים מקרא ואחד תרגום.", id: Week.iso.string(from: day)))
         }

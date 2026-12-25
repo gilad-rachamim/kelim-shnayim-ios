@@ -40,6 +40,8 @@ struct Week: Hashable {
 
 enum Library {
     static let ordinals = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי"]
+    /// "עלייה ראשונה", לעומת "ראשון" על השדרה
+    static let ordinalsOfAliyah = ["ראשונה", "שנייה", "שלישית", "רביעית", "חמישית", "שישית", "שביעית"]
     static let books = ["בראשית", "שמות", "ויקרא", "במדבר", "דברים"]
 
     private static func decode<T: Decodable>(_ name: String, _ type: T.Type) -> T? {

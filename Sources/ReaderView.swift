@@ -35,7 +35,7 @@ struct ReaderView: View {
         }
         .background(Color.paper)
         .safeAreaInset(edge: .bottom) { bottomBar }
-        .navigationTitle("עלייה \(Library.ordinals[aliyah])")
+        .navigationTitle("עלייה \(Library.ordinalsOfAliyah[aliyah])")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) { options }
@@ -228,7 +228,7 @@ struct SealedSheet: View {
         ScrollView {
             VStack(spacing: 18) {
                 Seal(size: 110).padding(.top, 30)
-                Text(verbatim: "עלייה \(Library.ordinals[aliyah]) נחתמה")
+                Text(verbatim: "עלייה \(Library.ordinalsOfAliyah[aliyah]) נחתמה")
                     .font(.title.bold())
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)

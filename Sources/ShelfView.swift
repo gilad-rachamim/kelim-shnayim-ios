@@ -102,7 +102,7 @@ struct ShelfView: View {
 
                 if let next {
                     Button { path.append(Spot(id: reading.id, aliyah: next)) } label: {
-                        Text(verbatim: "\(done == 0 ? "להתחיל" : "להמשיך"): עלייה \(Library.ordinals[next])")
+                        Text(verbatim: "\(done == 0 ? "להתחיל" : "להמשיך"): עלייה \(Library.ordinalsOfAliyah[next])")
                             .font(.title3.bold())
                             .foregroundStyle(Color.onCinnamon)
                             .frame(maxWidth: .infinity)
@@ -199,7 +199,7 @@ struct Shelf: View {
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.cinnamon, lineWidth: 2))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("עלייה \(Library.ordinals[i]), \(done) מתוך \(verses.count) פסוקים\(full ? ", נחתמה" : "")")
+        .accessibilityLabel("עלייה \(Library.ordinalsOfAliyah[i]), \(done) מתוך \(verses.count) פסוקים\(full ? ", נחתמה" : "")")
         .accessibilityIdentifier("spine-\(i)")
     }
 }

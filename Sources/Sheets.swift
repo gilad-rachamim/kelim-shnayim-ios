@@ -102,7 +102,7 @@ struct ReminderSettings: View {
                     }
                     Section("באילו ימים") {
                         ForEach(1...6, id: \.self) { d in
-                            Toggle("יום \(names[d - 1]): עלייה \(Reminder.aliyot(weekday: d).map { Library.ordinals[$0] }.joined(separator: " ו"))",
+                            Toggle("יום \(names[d - 1]): עלייה \(Reminder.aliyot(weekday: d).map { Library.ordinalsOfAliyah[$0] }.joined(separator: " ו"))",
                                    isOn: day(d))
                         }
                     }
