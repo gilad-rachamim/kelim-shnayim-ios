@@ -65,6 +65,7 @@ final class ShnayimUITests: XCTestCase {
     func testReadingFlowKeepsProgressAndSeals() {
         launch()
         XCTAssertTrue(text("פרשת ויחי").waitForExistence(timeout: 20))
+        for i in 0..<7 { XCTAssertTrue(app.buttons["spine-\(i)"].isHittable, "spine \(i) off screen") }
         audit("1-shelf")
         press(app.buttons["continue"], "continue")
         XCTAssertTrue(app.staticTexts["mikra"].waitForExistence(timeout: 10))
@@ -87,9 +88,11 @@ final class ShnayimUITests: XCTestCase {
         press(app.segmentedControls.buttons["עלייה שלמה"], "whole")
         press("קראתי מקרא, פעם ראשונה")
         press("קראתי מקרא, פעם שנייה")
+        sleep(1)
         shot("5-whole-targum")
         press("קראתי תרגום")
         XCTAssertTrue(text("נחתמה").waitForExistence(timeout: 10))
+        sleep(1)
         audit("6-sealed")
         press("חזרה למדף")
         XCTAssertTrue(app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "נחתמה")).firstMatch.waitForExistence(timeout: 10))

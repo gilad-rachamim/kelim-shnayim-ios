@@ -152,20 +152,18 @@ struct Shelf: View {
     let reading: Reading
     let cycle: Int
     let open: (Int) -> Void
-    @ScaledMetric private var width: CGFloat = 50
     private let heights: [CGFloat] = [190, 176, 198, 182, 194, 172, 186]
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .bottom, spacing: 6) {
-                    ForEach(0..<7, id: \.self) { spine($0) }
-                }
-                .padding(.horizontal)
+            // בלי גלילה: כל שבע העליות נראות תמיד, גם במסך צר ובטקסט גדול
+            HStack(alignment: .bottom, spacing: 4) {
+                ForEach(0..<7, id: \.self) { spine($0) }
             }
+            .padding(.horizontal, 10)
             Rectangle().fill(Color.cinnamon).frame(height: 10).accessibilityHidden(true)
         }
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
     private func spine(_ i: Int) -> some View {
@@ -182,19 +180,20 @@ struct Shelf: View {
                     Text(Library.ordinals[i])
                         .font(.subheadline.bold())
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                        .minimumScaleFactor(0.5)
                     Spacer()
                     if full {
                         Seal(size: 38)
                     } else {
-                        Text(verbatim: "\(done)/\(verses.count)").font(.caption).lineLimit(1).minimumScaleFactor(0.6)
+                        Text(verbatim: "\(done)/\(verses.count)").font(.caption).lineLimit(1).minimumScaleFactor(0.5)
                     }
                 }
                 .foregroundStyle(Color.ink)
                 .padding(.vertical, 12)
                 .padding(.horizontal, 3)
             }
-            .frame(width: min(width, 104), height: height)
+            .frame(maxWidth: 72)
+            .frame(height: height)
             .clipShape(RoundedRectangle(cornerRadius: 8))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.cinnamon, lineWidth: 2))
         }

@@ -3,6 +3,7 @@ import SwiftUI
 struct ReaderView: View {
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     let reading: Reading
     let cycle: Int
     @State var aliyah: Int
@@ -51,7 +52,7 @@ struct ReaderView: View {
                 dismiss()
             }
             .environment(\.layoutDirection, .rightToLeft)
-            .presentationDetents([.medium, .large])
+            .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
         }
     }
 
@@ -151,7 +152,7 @@ struct ReaderView: View {
         }
         .padding()
         .background(.bar)
-        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
     }
 
     private func arrow(_ icon: String, _ label: String, disabled: Bool, _ action: @escaping () -> Void) -> some View {
