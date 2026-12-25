@@ -80,11 +80,11 @@ struct ShelfView: View {
         }
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("פרשת \(reading.name)")
+                Text(verbatim: "פרשת \(reading.name)")
                     .font(.largeTitle.bold())
                     .foregroundStyle(Color.cinnamon)
                     .accessibilityAddTraits(.isHeader)
-                Text(chosen == nil ? "שבת \(Library.hebrewDate(week.day)) · לוח ארץ ישראל" : "פרשה שבחרתם")
+                Text(verbatim: chosen == nil ? "שבת \(Library.hebrewDate(week.day)) · לוח ארץ ישראל" : "פרשה שבחרתם")
                     .font(.subheadline)
                     .foregroundStyle(Color.inkSoft)
             }
@@ -96,13 +96,13 @@ struct ShelfView: View {
                 ProgressView(value: Double(done), total: Double(max(all.count, 1)))
                     .tint(.cinnamon)
                     .accessibilityHidden(true)
-                Text("\(done) מתוך \(all.count) פסוקים הושלמו")
+                Text(verbatim: "\(done) מתוך \(all.count) פסוקים הושלמו")
                     .font(.headline)
                     .foregroundStyle(Color.ink)
 
                 if let next {
                     Button { path.append(Spot(id: reading.id, aliyah: next)) } label: {
-                        Text("\(done == 0 ? "להתחיל" : "להמשיך"): עלייה \(Library.ordinals[next])")
+                        Text(verbatim: "\(done == 0 ? "להתחיל" : "להמשיך"): עלייה \(Library.ordinals[next])")
                             .font(.title3.bold())
                             .foregroundStyle(Color.onCinnamon)
                             .frame(maxWidth: .infinity)
@@ -152,13 +152,13 @@ struct Shelf: View {
     let reading: Reading
     let cycle: Int
     let open: (Int) -> Void
-    @ScaledMetric private var width: CGFloat = 64
+    @ScaledMetric private var width: CGFloat = 50
     private let heights: [CGFloat] = [190, 176, 198, 182, 194, 172, 186]
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .bottom, spacing: 8) {
+                HStack(alignment: .bottom, spacing: 6) {
                     ForEach(0..<7, id: \.self) { spine($0) }
                 }
                 .padding(.horizontal)
@@ -187,7 +187,7 @@ struct Shelf: View {
                     if full {
                         Seal(size: 38)
                     } else {
-                        Text("\(done)/\(verses.count)").font(.caption).lineLimit(1).minimumScaleFactor(0.6)
+                        Text(verbatim: "\(done)/\(verses.count)").font(.caption).lineLimit(1).minimumScaleFactor(0.6)
                     }
                 }
                 .foregroundStyle(Color.ink)

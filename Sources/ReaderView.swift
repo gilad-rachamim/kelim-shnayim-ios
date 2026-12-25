@@ -60,7 +60,7 @@ struct ReaderView: View {
             HStack {
                 Text(Library.title(reading.book, ref)).font(.headline).foregroundStyle(Color.cinnamon)
                 Spacer()
-                Text("\(index + 1) מתוך \(verses.count)").font(.subheadline).foregroundStyle(Color.inkSoft)
+                Text(verbatim: "\(index + 1) מתוך \(verses.count)").font(.subheadline).foregroundStyle(Color.inkSoft)
             }
             block("מקרא", Library.mikra(reading.book, ref, teamim: teamim), active: current < 2, id: "mikra")
             block("תרגום אונקלוס", Library.targum(reading.book, ref), active: current == 2, id: "targum")
@@ -228,7 +228,7 @@ struct SealedSheet: View {
         ScrollView {
             VStack(spacing: 18) {
                 Seal(size: 110).padding(.top, 30)
-                Text("עלייה \(Library.ordinals[aliyah]) נחתמה")
+                Text(verbatim: "עלייה \(Library.ordinals[aliyah]) נחתמה")
                     .font(.title.bold())
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
